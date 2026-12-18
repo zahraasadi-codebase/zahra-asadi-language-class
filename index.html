@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0E4F55">
+<meta property="og:title" content="کلاس زبان انگلیسی زهرا اسدی">
+<meta property="og:description" content="یادگیری کاربردی زبان انگلیسی با کلاس‌های نوجوانان و بزرگسالان">
+<title>کلاس زبان زهرا اسدی</title>
+<meta name="description" content="سایت فارسی یک مدرس زبان انگلیسی با کلاس‌های نوجوانان و بزرگسالان. بازدیدکننده می‌تواند ثبت‌نام کند، جلسه رزرو کند، آزمون تعیین سطح بدهد و در پنل دانش‌آموز یا مدرس تکلیف و رزروها را ببیند. شبیه سایت آموزشگاه زبان یا سامانه نوبت‌دهی. ظاهر آن سبز‌آبی تیره با تاکید زرد است.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Vazirmatn:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: ink-teal ground, one saffron pop in the hero chat bubbles; everything else quiet. */
+:root{
+  --bg:#F5F6F2; --ink:#12262A; --muted:#566669; --card:#FFFFFF; --line:#DCE2DD;
+  --brand:#0E4F55; --brand-ink:#FFFFFF; --pop:#F4B63F; --pop-ink:#2A1E00;
+  --ok:#1F7A4D; --warn:#B3261E; --soft:#E9EFEB;
+  --display:'Lalezar','Vazirmatn',system-ui,sans-serif; --body:'Vazirmatn',system-ui,Tahoma,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0D1B1E; --ink:#E7EFEC; --muted:#93A8A6; --card:#14282C; --line:#24403F;
+    --brand:#5CC3C0; --brand-ink:#062B2D; --ok:#5FD39A; --warn:#FF8A80; --soft:#193338; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0D1B1E; --ink:#E7EFEC; --muted:#93A8A6; --card:#14282C; --line:#24403F;
+  --brand:#5CC3C0; --brand-ink:#062B2D; --ok:#5FD39A; --warn:#FF8A80; --soft:#193338; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.8 var(--body);min-height:100vh;display:flex;flex-direction:column}
+h1,h2,h3{text-wrap:balance;margin:0}
+h1,h2{font-family:var(--display);font-weight:400;line-height:1.3}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--pop);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+
+<style>
+/* Header */
+.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.top-in{max-width:1080px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
+.brand{font-family:var(--display);font-size:24px;text-decoration:none;display:flex;align-items:center;gap:8px;color:var(--brand)}
+.brand i{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--brand);color:var(--brand-ink);font:700 15px var(--body);font-style:normal;direction:ltr}
+.nav{display:flex;gap:4px;margin-inline-start:auto;align-items:center;flex-wrap:wrap}
+.nav a{padding:6px 12px;border-radius:999px;text-decoration:none;font-size:15px;color:var(--muted)}
+.nav a:hover{background:var(--soft);color:var(--ink)}
+.nav a[aria-current="page"]{background:var(--soft);color:var(--ink);font-weight:700}
+.menu-btn{display:none;margin-inline-start:auto}
+@media (max-width:760px){
+  .menu-btn{display:inline-flex}
+  .nav{display:none;position:absolute;inset-inline:0;top:100%;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px;flex-direction:column;align-items:stretch;margin:0}
+  .nav.open{display:flex}
+  .nav a{padding:10px 12px}
+}
+/* Shared parts */
+main{flex:1;width:100%;max-width:1080px;margin:0 auto;padding:24px 16px 48px}
+.btn{font:700 15px var(--body);border:1px solid transparent;border-radius:12px;padding:9px 18px;cursor:pointer;background:var(--brand);color:var(--brand-ink);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn:hover{filter:brightness(1.08)}
+.btn.alt{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.alt:hover{background:var(--soft)}
+.btn.pop{background:var(--pop);color:var(--pop-ink)}
+.btn.sm{padding:4px 12px;font-size:14px;border-radius:9px}
+.btn.danger{background:transparent;color:var(--warn);border-color:var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.sec{margin-top:56px}
+.sec>h2{font-size:32px;margin-bottom:6px}
+.lead{color:var(--muted);margin:0 0 20px;max-width:62ch}
+.tag{display:inline-block;font-size:13px;padding:1px 10px;border-radius:999px;background:var(--soft);color:var(--muted)}
+.tag.ok{color:var(--ok)}.tag.warn{color:var(--warn)}
+.note{font-size:13px;color:var(--muted)}
+label{display:block;font-weight:500;margin:12px 0 4px;font-size:15px}
+input,select,textarea{width:100%;font:400 16px var(--body);padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+textarea{min-height:110px;resize:vertical}
+.err{color:var(--warn);font-size:14px;min-height:22px;margin:8px 0 0}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:start;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{color:var(--muted);font-weight:500;font-size:14px}
+.scroll-x{overflow-x:auto}
+.toast{position:fixed;inset-inline:16px;bottom:18px;max-width:420px;margin-inline:auto;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;opacity:0;transform:translateY(12px);transition:.25s;pointer-events:none;z-index:50;text-align:center}
+.toast.show{opacity:1;transform:none}
+footer{border-top:1px solid var(--line);padding:20px 16px;text-align:center;color:var(--muted);font-size:14px}
+</style>
+
+<style>
+/* Home */
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center;padding:20px 0 8px}
+.hero h1{font-size:clamp(38px,7vw,64px);color:var(--brand)}
+.hero p{font-size:18px;color:var(--muted);max-width:46ch;margin:14px 0 22px}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.chat{display:flex;flex-direction:column;gap:12px;direction:ltr}
+.bub{max-width:86%;padding:12px 16px;border-radius:20px;font:500 19px/1.5 system-ui,sans-serif;animation:rise .6s both}
+.bub small{display:block;font:400 13px var(--body);direction:rtl;opacity:.75;margin-top:2px}
+.bub.l{align-self:flex-start;background:var(--card);border:1px solid var(--line);border-end-start-radius:6px}
+.bub.r{align-self:flex-end;background:var(--pop);color:var(--pop-ink);border-end-end-radius:6px}
+.bub:nth-child(2){animation-delay:.15s}.bub:nth-child(3){animation-delay:.3s}.bub:nth-child(4){animation-delay:.45s}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (max-width:760px){.hero{grid-template-columns:1fr}}
+
+.hero-photo{position:relative;min-height:410px;border-radius:28px;overflow:hidden;background:#dce7e2;box-shadow:0 22px 55px rgba(18,38,42,.13)}
+.hero-photo img{width:100%;height:100%;min-height:410px;position:absolute;inset:0;object-fit:cover;display:block}
+.hero-photo:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(8,35,38,.78))}
+.photo-caption{position:absolute;z-index:1;bottom:22px;right:22px;left:22px;color:white}
+.photo-caption strong{display:block;font:400 27px var(--display)}
+.photo-caption span{font-size:14px;opacity:.92}
+.photo-chip{position:absolute;z-index:2;top:18px;right:18px;background:rgba(255,255,255,.92);color:#12383a;padding:8px 13px;border-radius:999px;font-size:13px;font-weight:700}
+.photo-strip{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;align-items:stretch}
+.photo-strip img{width:100%;height:245px;object-fit:cover;border-radius:18px;display:block}
+.photo-strip .photo-note{display:flex;flex-direction:column;justify-content:center;padding:24px}
+.photo-strip h3{font:400 26px var(--display);margin-bottom:8px}
+.photo-strip p{margin:0;color:var(--muted)}
+@media(max-width:760px){.hero-photo,.hero-photo img{min-height:300px}.photo-strip{grid-template-columns:1fr}.photo-strip img{height:210px}}
+
+.stat{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.stat div{flex:1 1 140px;border-inline-start:3px solid var(--pop);padding-inline-start:12px}
+.stat b{display:block;font:400 34px var(--display);color:var(--brand)}
+.stat span{font-size:14px;color:var(--muted)}
+.feat h3{font-size:19px;margin:6px 0 4px}
+.feat p{margin:0;color:var(--muted);font-size:15px}
+.ico{width:40px;height:40px;border-radius:12px;background:var(--soft);display:grid;place-items:center;color:var(--brand)}
+.ico svg{width:22px;height:22px}
+blockquote{margin:0}
+.quote p{margin:0 0 10px}
+/* Classes */
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.chip{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:5px 16px;font:500 15px var(--body);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+.cls h3{font-size:20px}
+.cls ul{margin:10px 0;padding-inline-start:20px;color:var(--muted);font-size:15px}
+.price{font:400 24px var(--display);color:var(--brand)}
+/* Booking */
+.days{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 14px}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}
+.slot{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:10px;font:500 16px var(--body);cursor:pointer}
+.slot[aria-pressed="true"]{background:var(--pop);color:var(--pop-ink);border-color:var(--pop)}
+.slot:disabled{opacity:.4;text-decoration:line-through;cursor:not-allowed}
+/* Test */
+.q{padding:16px 0;border-bottom:1px solid var(--line)}
+.q p{margin:0 0 6px;font-weight:700;direction:ltr;text-align:left}
+.opts{display:flex;gap:8px;flex-wrap:wrap;direction:ltr}
+.opts label{display:flex;gap:6px;align-items:center;margin:0;border:1px solid var(--line);border-radius:10px;padding:6px 14px;cursor:pointer;font-weight:400}
+.opts input{width:auto}
+.opts label:has(input:checked){background:var(--soft);border-color:var(--brand)}
+.level{font:400 64px/1 var(--display);color:var(--brand);direction:ltr}
+/* Panels */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.hw{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
+.hw input{width:20px;height:20px;margin-top:6px;flex:none}
+.hw.done b{text-decoration:line-through;color:var(--muted)}
+.auth{max-width:440px;margin:24px auto}
+.demo{background:var(--soft);border-radius:12px;padding:10px 14px;font-size:14px;margin-top:16px}
+.demo code{direction:ltr;unicode-bidi:embed;font-size:13px}
+.empty{color:var(--muted);padding:16px 0}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="#home"><i>ZA</i>زهرا اسدی</a>
+    <button class="btn alt sm menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">منو</button>
+    <nav class="nav" id="nav" aria-label="منوی اصلی"></nav>
+  </div>
+</header>
+<main id="app"></main>
+<footer>سایت کلاس زبان زهرا اسدی · پروژه دانشگاهی · تصاویر، نمونه‌های نمایشی از Unsplash هستند · قیمت‌ها و نظرات، محتوای نمونه‌اند</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+var $=function(s){return document.querySelector(s)};
+var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+var fa=function(n){return Number(n).toLocaleString('fa-IR')};
+var faD=function(s){return String(s).replace(/\d/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'[d]})};
+
+/* ---------- ثابت‌ها ---------- */
+var DAYS=['شنبه','یکشنبه','دوشنبه','سه‌شنبه','چهارشنبه'];
+var TIMES=['16:00','17:00','18:00','19:00'];
+var STATUS={pending:['در انتظار تأیید','warn'],confirmed:['تأیید شده','ok'],cancelled:['لغو شده','']};
+var QUIZ=[
+  ['I ___ a student.',['am','is','are']],
+  ['She ___ to school every day.',['go','goes','going']],
+  ['There ___ two books on the table.',['is','are','be']],
+  ['What time ___ you get up yesterday?',['do','did','are']],
+  ['I have lived here ___ 2015.',['for','since','from']],
+  ['If it rains, we ___ at home.',['stay','will stay','stayed']],
+  ['This book ___ by millions of people.',['reads','is read','is reading']],
+  ['I wish I ___ more free time.',['have','had','will have']],
+  ['He asked me where ___.',['did I live','I lived','do I live']],
+  ['By next year, she ___ her degree.',['will finish','will have finished','finishes']]
+];
+function levelOf(s){return s<=3?['A1','مقدماتی','a1']:s<=5?['A2','پایه','a2']:s<=8?['B1','متوسط','a3']:['B2','بالاتر از متوسط','a3']}
+
+/* ---------- وضعیت و API ---------- */
+var S={me:null,classes:[],taken:[],bookings:[],homework:[],result:null,students:[],messages:[]};
+var ui={filter:'all',cls:'t1',day:0,slot:null,tab:'bookings',errs:{},mode:'login',quizScore:null};
+function cls(id){return S.classes.filter(function(c){return c.id===id})[0]||{name:'—',age:'',price:0,points:[]}}
+function api(method,path,body){
+  return fetch('/api'+path,{method:method,credentials:'same-origin',headers:body?{'Content-Type':'application/json'}:{},body:body?JSON.stringify(body):undefined})
+   .then(function(r){return r.json().catch(function(){return {}}).then(function(j){if(!r.ok){var e=new Error(j.error||'خطای ارتباط با سرور');e.status=r.status;throw e}return j})});
+}
+function refresh(){return api('GET','/state').then(function(s){S=s})}
+function toast(t){var el=$('#toast');el.textContent=t;el.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(function(){el.classList.remove('show')},2800)}
+function fail(e){toast(e&&e.message?e.message:'خطای ناشناخته')}
+
+var IC={
+ book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg>',
+ cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
+ chart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>'
+};
+
+function navHtml(r){
+  var u=S.me;
+  var items=[['home','خانه'],['classes','کلاس‌ها'],['placement','آزمون تعیین سطح'],['booking','رزرو جلسه'],['contact','تماس']];
+  if(u)items.push([u.role==='teacher'?'teacher':'student','پنل من']);
+  var h=items.map(function(i){return '<a href="#'+i[0]+'"'+(r===i[0]?' aria-current="page"':'')+'>'+i[1]+'</a>'}).join('');
+  h+=u?'<a href="#home" data-act="logout">خروج</a>':'<a href="#login"'+(r==='login'?' aria-current="page"':'')+'>ورود / ثبت‌نام</a>';
+  $('#nav').innerHTML=h;
+}
+
+var V={};
+V.home=function(){
+  var slots=DAYS.length*TIMES.length;
+  return ''+
+  '<section class="hero"><div>'+
+    '<h1>انگلیسی را با صحبت کردن یاد بگیر</h1>'+
+    '<p>کلاس‌های خصوصی و کوچک برای نوجوانان و بزرگسالان، با تکلیف شخصی‌سازی‌شده و پیگیری پیشرفت شما.</p>'+
+    '<div class="cta"><a class="btn pop" href="#booking">رزرو جلسه اول</a><a class="btn alt" href="#placement">آزمون تعیین سطح</a></div>'+
+    '<div class="stat"><div><b>'+fa(S.classes.length)+'</b><span>کلاس در دو گروه سنی</span></div><div><b>'+fa(slots)+'</b><span>زمان خالی در هفته</span></div><div><b>'+fa(QUIZ.length)+'</b><span>سؤال تعیین سطح</span></div></div>'+
+  '</div>'+
+  '<div class="hero-photo">'+
+    '<img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1200&q=85" alt="گروهی از زبان‌آموزان در حال یادگیری و همکاری در کلاس" fetchpriority="high">'+
+    '<span class="photo-chip">Learn · Practice · Grow</span>'+
+    '<div class="photo-caption"><strong>یادگیری در فضایی پویا و دوستانه</strong><span>تمرین واقعی، مشارکت فعال و پیشرفت قدم‌به‌قدم</span></div>'+
+  '</div></section>'+
+  '<section class="sec"><div class="photo-strip">'+
+    '<img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1000&q=85" alt="فضای روشن یک کلاس آموزشی">'+
+    '<div class="photo-note"><h3>هر جلسه، یک قدم به جلو</h3><p>در کلاس‌ها با تمرین مکالمه، فعالیت‌های تعاملی و بازخورد مستمر، زبان انگلیسی را در موقعیت‌های کاربردی به کار می‌برید.</p></div>'+
+  '</div></section>'+
+  '<section class="sec"><h2>کلاس چطور پیش می‌رود</h2><p class="lead">هر جلسه سه بخش دارد و بین جلسه‌ها تکلیف کوتاه می‌گیرید.</p>'+
+  '<div class="grid g3 feat">'+
+    '<div class="card"><div class="ico">'+IC.chart+'</div><h3>تعیین سطح</h3><p>با یک آزمون ده‌سؤالی سطح شما مشخص می‌شود و کلاس مناسب پیشنهاد می‌گیرید.</p></div>'+
+    '<div class="card"><div class="ico">'+IC.cal+'</div><h3>رزرو آسان</h3><p>روز و ساعت را از زمان‌های خالی انتخاب کنید و وضعیت رزرو را در پنل ببینید.</p></div>'+
+    '<div class="card"><div class="ico">'+IC.book+'</div><h3>تکلیف شخصی</h3><p>مدرس برای هر دانش‌آموز تکلیف جدا ثبت می‌کند و شما انجام‌شدنش را علامت می‌زنید.</p></div>'+
+  '</div></section>'+
+  '<section class="sec"><h2>درباره مدرس</h2>'+
+  '<div class="card" style="max-width:720px"><p style="margin:0">من زهرا اسدی هستم، مدرس زبان انگلیسی. تمرکز کلاس‌هایم روی صحبت کردن، یادگیری بدون استرس و تمرین منظم است. اگر مطمئن نیستید از کجا شروع کنید، با آزمون تعیین سطح شروع کنید.</p></div></section>'+
+  '<section class="sec"><h2>نظر دانش‌آموزان</h2><p class="lead">متن‌های نمایشی برای معرفی نمونه تجربه زبان‌آموزان</p>'+
+  '<div class="grid g2">'+
+    '<div class="card quote"><p>بعد از چند جلسه راحت‌تر حرف می‌زنم و دیگر از اشتباه کردن نمی‌ترسم.</p><span class="tag">دانش‌آموز بزرگسال، نمونه</span></div>'+
+    '<div class="card quote"><p>تکلیف‌ها کوتاه و مناسب سطح خودم است و همیشه بازخورد می‌گیرم.</p><span class="tag">دانش‌آموز نوجوان، نمونه</span></div>'+
+  '</div></section>';
+};
+
+V.classes=function(){
+  var list=S.classes.filter(function(c){return ui.filter==='all'||c.grp===ui.filter});
+  var f=[['all','همه'],['teen','نوجوانان'],['adult','بزرگسالان']];
+  return '<h2 style="font-size:36px">کلاس‌ها</h2><p class="lead">قیمت‌ها نمونه‌اند. هر ماه شامل چهار جلسه است.</p>'+
+  '<div class="chips" role="group" aria-label="فیلتر گروه سنی">'+f.map(function(x){return '<button class="chip" data-act="filter" data-v="'+x[0]+'" aria-pressed="'+(ui.filter===x[0])+'">'+x[1]+'</button>'}).join('')+'</div>'+
+  '<div class="grid g3">'+list.map(function(c){return '<article class="card cls"><span class="tag">'+esc(c.age)+'</span><h3>'+esc(c.name)+'</h3><ul>'+c.points.map(function(p){return '<li>'+esc(p)+'</li>'}).join('')+'</ul><div class="row"><span class="price">'+fa(c.price)+' <small style="font:400 13px var(--body);color:var(--muted)">تومان در ماه</small></span><a class="btn sm" href="#booking" data-act="pick" data-v="'+c.id+'">رزرو</a></div></article>'}).join('')+'</div>';
+};
+
+V.login=function(){
+  var m=ui.mode==='reg';
+  return '<div class="card auth"><h2 style="font-size:30px">'+(m?'ثبت‌نام':'ورود')+'</h2>'+
+  '<form data-form="'+(m?'reg':'login')+'" novalidate>'+
+  (m?'<label for="f-name">نام و نام خانوادگی</label><input id="f-name" autocomplete="name">':'')+
+  '<label for="f-email">ایمیل</label><input id="f-email" type="email" dir="ltr" autocomplete="email">'+
+  '<label for="f-pass">رمز عبور</label><input id="f-pass" type="password" dir="ltr" autocomplete="'+(m?'new-password':'current-password')+'">'+
+  '<p class="err" id="f-err"></p>'+
+  '<div class="row" style="margin-top:8px"><button class="btn" type="submit">'+(m?'ساخت حساب':'ورود')+'</button><button class="btn alt" type="button" data-act="mode">'+(m?'حساب دارم':'حساب ندارم')+'</button></div></form>'+
+  '<div class="demo"><b>حساب‌های نمونه برای ارائه</b><br>مدرس: <code>zahra@demo.ir</code> / <code>123456</code><br>دانش‌آموز: <code>student@demo.ir</code> / <code>123456</code></div></div>';
+};
+
+V.booking=function(){
+  var u=S.me;
+  if(!u)return '<div class="card auth"><h2 style="font-size:28px">برای رزرو وارد شوید</h2><p class="lead">رزرو فقط برای دانش‌آموزان ثبت‌نام‌شده است.</p><a class="btn" href="#login">ورود / ثبت‌نام</a></div>';
+  if(u.role==='teacher')return '<div class="card auth"><h2 style="font-size:28px">شما مدرس هستید</h2><p class="lead">رزروها را در پنل مدرس مدیریت کنید.</p><a class="btn" href="#teacher">رفتن به پنل</a></div>';
+  var taken=function(d,t){return S.taken.some(function(x){return x.day===d&&x.time===t})};
+  return '<h2 style="font-size:36px">رزرو جلسه</h2><p class="lead">کلاس، روز و ساعت را انتخاب کنید. رزرو بعد از تأیید مدرس قطعی می‌شود.</p>'+
+  '<div class="card"><label for="b-cls">کلاس</label><select id="b-cls" data-act="bcls">'+S.classes.map(function(c){return '<option value="'+c.id+'"'+(c.id===ui.cls?' selected':'')+'>'+esc(c.name)+' ('+esc(c.age)+')</option>'}).join('')+'</select>'+
+  '<label>روز</label><div class="days" role="group" aria-label="روز">'+DAYS.map(function(d,i){return '<button class="chip" data-act="day" data-v="'+i+'" aria-pressed="'+(ui.day===i)+'">'+d+'</button>'}).join('')+'</div>'+
+  '<label>ساعت</label><div class="slots" role="group" aria-label="ساعت">'+TIMES.map(function(t){var tk=taken(ui.day,t);return '<button class="slot" data-act="slot" data-v="'+t+'" aria-pressed="'+(ui.slot===t)+'"'+(tk?' disabled':'')+'>'+faD(t)+(tk?'<br><small>پر شده</small>':'')+'</button>'}).join('')+'</div>'+
+  '<p class="err" id="f-err">'+(ui.errs.book||'')+'</p><button class="btn pop" data-act="book">ثبت رزرو</button></div>';
+};
+
+V.placement=function(){
+  var u=S.me,sc=ui.quizScore;
+  if(sc!==null){
+    var L=levelOf(sc),c=cls(L[2]);
+    return '<div class="card auth" style="max-width:560px;text-align:center"><p class="note" style="margin:0">سطح شما</p><div class="level">'+L[0]+'</div><h2 style="font-size:26px;margin:6px 0">'+L[1]+'</h2><p class="lead" style="margin-inline:auto">'+fa(sc)+' پاسخ درست از '+fa(QUIZ.length)+'. کلاس پیشنهادی: <b>'+esc(c.name)+'</b></p>'+(u&&u.role==='student'?'<p class="note">نتیجه در پنل شما ذخیره شد.</p>':'<p class="note">برای ذخیره نتیجه با حساب دانش‌آموز وارد شوید.</p>')+'<div class="cta" style="justify-content:center"><a class="btn pop" href="#booking" data-act="pick" data-v="'+c.id+'">رزرو این کلاس</a><button class="btn alt" data-act="retest">آزمون دوباره</button></div></div>';
+  }
+  return '<h2 style="font-size:36px">آزمون تعیین سطح</h2><p class="lead">به همه سؤال‌ها جواب بدهید. حدس زدن اشکالی ندارد.</p>'+
+  '<form class="card" data-form="quiz" novalidate>'+QUIZ.map(function(q,i){return '<div class="q"><p>'+(i+1)+'. '+esc(q[0])+'</p><div class="opts">'+q[1].map(function(o,j){return '<label><input type="radio" name="q'+i+'" value="'+j+'">'+esc(o)+'</label>'}).join('')+'</div></div>'}).join('')+
+  '<p class="err" id="f-err"></p><button class="btn" type="submit">نمایش نتیجه</button></form>';
+};
+
+V.contact=function(){
+  return '<h2 style="font-size:36px">تماس</h2><p class="lead">پیام بگذارید تا در اولین فرصت جواب بدهم.</p>'+
+  '<form class="card" data-form="contact" style="max-width:560px" novalidate><label for="c-name">نام</label><input id="c-name"><label for="c-email">ایمیل</label><input id="c-email" type="email" dir="ltr"><label for="c-msg">پیام</label><textarea id="c-msg"></textarea><p class="err" id="f-err"></p><button class="btn" type="submit">ارسال پیام</button></form>';
+};
+
+V.student=function(){
+  var u=S.me; if(!u||u.role!=='student')return gate();
+  var bs=S.bookings,hw=S.homework,L=S.result?levelOf(S.result.score):null;
+  return '<div class="row"><h2 style="font-size:34px">سلام '+esc(u.name)+'</h2><a class="btn pop" href="#booking">رزرو جلسه جدید</a></div>'+
+  '<div class="grid g2" style="margin-top:16px">'+
+   '<div class="card"><h3>سطح شما</h3>'+(L?'<div class="level" style="font-size:48px">'+L[0]+'</div><span class="note">'+L[1]+'</span>':'<p class="empty">هنوز آزمون نداده‌اید.</p><a class="btn alt sm" href="#placement">شروع آزمون</a>')+'</div>'+
+   '<div class="card"><h3>تکلیف‌ها</h3>'+(hw.length?hw.map(function(h){return '<div class="hw'+(h.done?' done':'')+'"><input type="checkbox" id="h'+h.id+'" data-act="hw" data-v="'+h.id+'"'+(h.done?' checked':'')+'><label for="h'+h.id+'" style="margin:0"><b>'+esc(h.title)+'</b><br><span class="note">'+esc(h.body)+'</span></label></div>'}).join(''):'<p class="empty">تکلیفی ثبت نشده است.</p>')+'</div></div>'+
+  '<div class="card" style="margin-top:16px"><h3>رزروهای من</h3>'+(bs.length?'<div class="scroll-x"><table><thead><tr><th>کلاس</th><th>زمان</th><th>وضعیت</th><th></th></tr></thead><tbody>'+bs.map(function(b){var s=STATUS[b.status];return '<tr><td>'+esc(cls(b.classId).name)+'</td><td>'+DAYS[b.day]+'، '+faD(b.time)+'</td><td><span class="tag '+s[1]+'">'+s[0]+'</span></td><td>'+(b.status!=='cancelled'?'<button class="btn danger sm" data-act="cancel" data-v="'+b.id+'">لغو</button>':'')+'</td></tr>'}).join('')+'</tbody></table></div>':'<p class="empty">رزروی ندارید.</p>')+'</div>';
+};
+
+V.teacher=function(){
+  var u=S.me; if(!u||u.role!=='teacher')return gate();
+  var students=S.students;
+  var tabs=[['bookings','رزروها'],['students','دانش‌آموزان'],['homework','تکلیف'],['messages','پیام‌ها']];
+  var body='';
+  if(ui.tab==='bookings'){
+    body=S.bookings.length?'<div class="scroll-x"><table><thead><tr><th>دانش‌آموز</th><th>کلاس</th><th>زمان</th><th>وضعیت</th><th></th></tr></thead><tbody>'+S.bookings.map(function(b){var s=STATUS[b.status];return '<tr><td>'+esc(b.name)+'</td><td>'+esc(cls(b.classId).name)+'</td><td>'+DAYS[b.day]+'، '+faD(b.time)+'</td><td><span class="tag '+s[1]+'">'+s[0]+'</span></td><td style="white-space:nowrap">'+(b.status==='pending'?'<button class="btn sm" data-act="confirm" data-v="'+b.id+'">تأیید</button> ':'')+(b.status!=='cancelled'?'<button class="btn danger sm" data-act="cancel" data-v="'+b.id+'">لغو</button>':'')+'</td></tr>'}).join('')+'</tbody></table></div>':'<p class="empty">رزروی ثبت نشده است.</p>';
+  }else if(ui.tab==='students'){
+    body=students.length?'<div class="scroll-x"><table><thead><tr><th>نام</th><th>ایمیل</th><th>سطح</th><th>رزروها</th></tr></thead><tbody>'+students.map(function(s){return '<tr><td>'+esc(s.name)+'</td><td dir="ltr" style="text-align:start">'+esc(s.email)+'</td><td>'+(s.score!==null?levelOf(s.score)[0]:'—')+'</td><td>'+fa(s.bookings)+'</td></tr>'}).join('')+'</tbody></table></div>':'<p class="empty">دانش‌آموزی ثبت‌نام نکرده است.</p>';
+  }else if(ui.tab==='homework'){
+    body='<form data-form="hw" novalidate style="max-width:520px"><label for="h-to">دانش‌آموز</label><select id="h-to">'+students.map(function(s){return '<option value="'+esc(s.email)+'">'+esc(s.name)+'</option>'}).join('')+'</select><label for="h-title">عنوان</label><input id="h-title"><label for="h-text">توضیح</label><textarea id="h-text"></textarea><p class="err" id="f-err"></p><button class="btn" type="submit">ثبت تکلیف</button></form>'+
+    '<h3 style="margin-top:28px">تکلیف‌های ثبت‌شده</h3>'+(S.homework.length?S.homework.map(function(h){return '<div class="hw'+(h.done?' done':'')+'"><div style="flex:1"><b>'+esc(h.title)+'</b> <span class="tag">'+esc(h.studentName)+'</span><br><span class="note">'+esc(h.body)+'</span></div><span class="tag '+(h.done?'ok':'warn')+'">'+(h.done?'انجام شد':'در انتظار')+'</span></div>'}).join(''):'<p class="empty">هنوز تکلیفی ثبت نشده.</p>');
+  }else{
+    body=S.messages.length?S.messages.map(function(m){return '<div class="hw"><div><b>'+esc(m.name)+'</b> <span class="note" dir="ltr">'+esc(m.email)+'</span><br>'+esc(m.body)+'</div></div>'}).join(''):'<p class="empty">پیامی نرسیده است.</p>';
+  }
+  var pend=S.bookings.filter(function(b){return b.status==='pending'}).length,open=S.homework.filter(function(h){return !h.done}).length;
+  return '<h2 style="font-size:34px">پنل مدرس</h2>'+
+  '<div class="grid g3" style="margin-top:12px"><div class="card"><span class="note">رزرو در انتظار</span><div class="price">'+fa(pend)+'</div></div><div class="card"><span class="note">دانش‌آموزان</span><div class="price">'+fa(students.length)+'</div></div><div class="card"><span class="note">تکلیف باز</span><div class="price">'+fa(open)+'</div></div></div>'+
+  '<div class="tabs" role="tablist">'+tabs.map(function(t){return '<button class="chip" role="tab" data-act="tab" data-v="'+t[0]+'" aria-pressed="'+(ui.tab===t[0])+'">'+t[1]+'</button>'}).join('')+'</div><div class="card">'+body+'</div>';
+};
+function gate(){return '<div class="card auth"><h2 style="font-size:28px">دسترسی ندارید</h2><p class="lead">برای دیدن این صفحه وارد حساب مناسب شوید.</p><a class="btn" href="#login">ورود</a></div>'}
+
+/* ---------- مسیریابی ---------- */
+var LIVE={booking:1,student:1,teacher:1};
+function paint(){
+  var r=(location.hash||'#home').slice(1);
+  if(!V[r])r='home';
+  navHtml(r);
+  $('#app').innerHTML=V[r]();
+  $('#nav').classList.remove('open');$('#menuBtn').setAttribute('aria-expanded','false');
+}
+function route(){
+  var r=(location.hash||'#home').slice(1);
+  if(LIVE[r])return refresh().then(paint,function(e){paint();fail(e)});
+  paint();return Promise.resolve();
+}
+function go(r){if(location.hash==='#'+r)return route();location.hash=r;return Promise.resolve()}
+
+/* ---------- کنش‌ها ---------- */
+var A={
+  logout:function(){api('POST','/logout',{}).then(refresh).then(function(){toast('از حساب خارج شدید');go('home')}).catch(fail)},
+  filter:function(v){ui.filter=v;paint()},
+  pick:function(v){ui.cls=v},
+  mode:function(){ui.mode=ui.mode==='reg'?'login':'reg';paint()},
+  day:function(v){ui.day=+v;ui.slot=null;paint()},
+  slot:function(v){ui.slot=v;paint()},
+  bcls:function(v,el){ui.cls=el.value},
+  book:function(){
+    if(!ui.slot){ui.errs.book='یک ساعت انتخاب کنید.';paint();return}
+    api('POST','/bookings',{classId:ui.cls,day:ui.day,time:ui.slot}).then(function(){
+      ui.slot=null;ui.errs={};toast('رزرو ثبت شد و منتظر تأیید است');go('student');
+    }).catch(function(e){ui.errs.book=e.message;ui.slot=null;route()});
+  },
+  cancel:function(v){api('POST','/bookings/'+v+'/cancel',{}).then(function(){toast('رزرو لغو شد');return route()}).catch(fail)},
+  confirm:function(v){api('POST','/bookings/'+v+'/confirm',{}).then(function(){toast('رزرو تأیید شد');return route()}).catch(fail)},
+  hw:function(v,el){api('POST','/homework/'+v+'/done',{done:el.checked}).then(route).catch(fail)},
+  tab:function(v){ui.tab=v;paint()},
+  retest:function(){ui.quizScore=null;paint()}
+};
+document.addEventListener('click',function(e){
+  var el=e.target.closest('[data-act]');
+  if(el&&el.tagName!=='SELECT'&&el.type!=='checkbox'&&A[el.dataset.act])A[el.dataset.act](el.dataset.v,el);
+});
+document.addEventListener('change',function(e){
+  var el=e.target.closest('[data-act]');
+  if(el&&(el.tagName==='SELECT'||el.type==='checkbox'))A[el.dataset.act](el.dataset.v,el);
+});
+document.addEventListener('submit',function(e){
+  var f=e.target.closest('[data-form]');if(!f)return;e.preventDefault();
+  var k=f.dataset.form,err=function(t){var p=$('#f-err');if(p)p.textContent=t},val=function(id){return ($('#'+id).value||'').trim()};
+  var mailOk=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  var after=function(role){return refresh().then(function(){go(role==='teacher'?'teacher':'student')})};
+  if(k==='login'){
+    var em=val('f-email').toLowerCase(),pw=$('#f-pass').value;
+    if(!mailOk.test(em))return err('ایمیل را درست وارد کنید.');
+    if(!pw)return err('رمز عبور را وارد کنید.');
+    api('POST','/login',{email:em,password:pw}).then(function(r){toast('خوش آمدید');return after(r.role)}).catch(function(x){err(x.message)});
+  }else if(k==='reg'){
+    var nm=val('f-name'),em2=val('f-email').toLowerCase(),pw2=$('#f-pass').value;
+    if(nm.length<3)return err('نام کامل را بنویسید.');
+    if(!mailOk.test(em2))return err('ایمیل را درست وارد کنید.');
+    if(pw2.length<6)return err('رمز عبور باید حداقل ۶ نویسه باشد.');
+    api('POST','/register',{name:nm,email:em2,password:pw2}).then(function(){ui.mode='login';toast('حساب ساخته شد');return after('student')}).catch(function(x){err(x.message)});
+  }else if(k==='quiz'){
+    var ans=[],miss=false;
+    QUIZ.forEach(function(q,i){var c=f.querySelector('input[name=q'+i+']:checked');if(!c)miss=true;else ans.push(+c.value)});
+    if(miss)return err('به همه سؤال‌ها جواب بدهید.');
+    api('POST','/placement',{answers:ans}).then(function(r){ui.quizScore=r.score;paint();window.scrollTo(0,0)}).catch(function(x){err(x.message)});
+  }else if(k==='contact'){
+    var n=val('c-name'),m=val('c-email'),t=val('c-msg');
+    if(!n||!mailOk.test(m)||t.length<5)return err('نام، ایمیل درست و پیام را کامل کنید.');
+    api('POST','/contact',{name:n,email:m,body:t}).then(function(){f.reset();err('');toast('پیام شما ثبت شد')}).catch(function(x){err(x.message)});
+  }else if(k==='hw'){
+    var to=$('#h-to').value,ti=val('h-title'),tx=val('h-text');
+    if(!to)return err('ابتدا دانش‌آموزی باید ثبت‌نام کند.');
+    if(!ti)return err('عنوان تکلیف را بنویسید.');
+    api('POST','/homework',{studentEmail:to,title:ti,body:tx}).then(function(){toast('تکلیف ثبت شد');return route()}).catch(function(x){err(x.message)});
+  }
+});
+$('#menuBtn').addEventListener('click',function(){var n=$('#nav'),o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)});
+window.addEventListener('hashchange',function(){route().then(function(){window.scrollTo(0,0)})});
+$('#app').innerHTML='<p class="empty">در حال بارگذاری...</p>';
+refresh().then(route,function(e){$('#app').innerHTML='<div class="card auth"><h2 style="font-size:26px">ارتباط با سرور برقرار نشد</h2><p class="lead">سرور را اجرا کنید (npm start) و صفحه را دوباره باز کنید.</p></div>'});
+})();
+</script>
+</body>
+</html>

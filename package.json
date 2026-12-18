@@ -1,0 +1,14 @@
+{
+  "name": "zahra-asadi-language-class",
+  "version": "1.0.0",
+  "description": "سایت کلاس زبان زهرا اسدی (پروژه دانشگاهی)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server.js",
+    "test": "node --disable-warning=ExperimentalWarning --test test.js"
+  },
+  "engines": { "node": ">=22.5" },
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}
